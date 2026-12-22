@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zenbonus. — Primești 100 LEI (20 €) GRATIS direct în cont</title>
+  <style>
+    :root {
+      --bg-night: #070b14;
+      --bg-panel: #0f172a;
+      --neon: #10b981;
+      --neon-light: #6ee7b7;
+      --volt: #0055ff;
+      --tgram: #229ed9;
+      --wapp: #25d366;
+      --amber: #fbbf24;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-night);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    ::selection {
+      background: rgba(16, 185, 129, 0.35);
+      color: #fff;
+    }
+
+    .bg-glows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-1 {
+      position: absolute;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 440px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      filter: blur(130px);
+    }
+
+    .glow-2 {
+      position: absolute;
+      top: 30%;
+      right: -160px;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      background: rgba(0, 85, 255, 0.18);
+      filter: blur(120px);
+    }
+
+    .glow-3 {
+      position: absolute;
+      bottom: 0;
+      left: -130px;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.1);
+      filter: blur(110px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    .glass {
+      background: linear-gradient(160deg, rgba(17, 26, 47, 0.85), rgba(10, 16, 30, 0.68));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+    }
+
+    .text-gradient {
+      background: linear-gradient(92deg, #10b981 8%, #34d399 42%, #0055ff 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { opacity: 0.65; box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--neon);
+      animation: pulseDot 1.7s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-floaty {
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+
+    .animate-floaty-slow {
+      animation: floaty 7.5s ease-in-out infinite;
+    }
+
+    @keyframes shine {
+      from { transform: translateX(-130%) skewX(-18deg); }
+      to { transform: translateX(260%) skewX(-18deg); }
+    }
+
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shine 3s ease-in-out infinite;
+    }
+
+    /* 1. TikTok Banner */
+    #tiktok-banner {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      width: 100%;
+      background: linear-gradient(90deg, #fbbf24, #fcd34d);
+      color: #31210a;
+      box-shadow: 0 6px 30px rgba(245, 158, 11, 0.35);
+    }
+
+    .tiktok-inner {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tiktok-text {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .btn-tiktok-copy {
+      flex-shrink: 0;
+      background: #31210a;
+      color: #fde68a;
+      border: none;
+      border-radius: 9999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-tiktok-close {
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: #31210a;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 9999px;
+    }
+
+    /* 2. Header */
+    header {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--neon);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--neon-light);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .header-cta:hover {
+      background: rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 56px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        grid-template-columns: 1.08fr 0.92fr;
+        padding: 64px 0 96px;
+      }
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neon-light);
+    }
+
+    h1 {
+      margin-top: 24px;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 52px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      h1 {
+        font-size: 60px;
+      }
+    }
+
+    .hero-desc {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 16px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    @media (min-width: 640px) {
+      .hero-desc {
+        font-size: 18px;
+      }
+    }
+
+    .hero-desc strong.white {
+      color: #fff;
+    }
+
+    .hero-desc strong.green {
+      color: var(--neon-light);
+    }
+
+    .popriri-box {
+      margin-top: 20px;
+      max-width: 560px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(251, 191, 36, 0.1);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fde68a;
+      line-height: 1.45;
+    }
+
+    .cta-wrap {
+      margin-top: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--neon), var(--volt));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 18px 32px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 38px rgba(16, 185, 129, 0.3);
+      transition: transform 0.25s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-primary {
+        width: auto;
+        font-size: 18px;
+        padding: 18px 36px;
+      }
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+    }
+
+    .trust-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .copy-box {
+      margin-top: 32px;
+      max-width: 560px;
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .copy-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .copy-url {
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      margin-top: 14px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--neon-light);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-copy {
+        width: auto;
+      }
+    }
+
+    .btn-copy:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    /* Notification Card */
+    .hero-visual {
+      max-width: 440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .notif-card {
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.22);
+    }
+
+    @media (min-width: 640px) {
+      .notif-card {
+        padding: 28px;
+      }
+    }
+
+    .notif-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .z-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--neon), var(--volt));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .notif-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .notif-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .badge-instant {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--neon-light);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9999px;
+    }
+
+    .notif-balance {
+      margin-top: 24px;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .balance-amount {
+      margin-top: 4px;
+      font-size: 42px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: -0.02em;
+    }
+
+    .balance-sub {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .notif-list {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .notif-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-row span:first-child {
+      color: #cbd5e1;
+    }
+
+    .notif-row span:last-child {
+      font-weight: 700;
+      color: var(--neon-light);
+    }
+
+    .pills-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mini-pill {
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding: 88px 0;
+      }
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--neon);
+    }
+
+    h2 {
+      margin-top: 12px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 640px) {
+      h2 {
+        font-size: 38px;
+      }
+    }
+
+    /* Steps Grid */
+    .steps-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .step-card {
+      border-radius: 18px;
+      padding: 24px;
+      transition: border-color 0.25s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .step-num {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--neon);
+    }
+
+    .step-title {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-text {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .tip-box {
+      margin-top: 24px;
+      border-radius: 18px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(0, 85, 255, 0.12));
+      padding: 24px;
+      font-size: 15px;
+      color: #ecfdf5;
+      line-height: 1.6;
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.18);
+    }
+
+    .tip-box strong {
+      color: var(--neon);
+    }
+
+    .center-cta {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--neon), var(--volt));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 15px 30px;
+      border-radius: 9999px;
+      text-decoration: none;
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.28);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      transform: scale(1.03);
+    }
+
+    /* Telegram Card */
+    .telegram-card {
+      border-radius: 24px;
+      border: 1px solid rgba(34, 158, 217, 0.4);
+      background: linear-gradient(135deg, rgba(10, 42, 68, 0.85), var(--bg-panel));
+      padding: 28px;
+      box-shadow: 0 0 38px rgba(0, 85, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    @media (min-width: 1024px) {
+      .telegram-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px;
+      }
+    }
+
+    .tg-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--tgram);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(34, 158, 217, 0.5);
+    }
+
+    .tg-title {
+      margin-top: 16px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .tg-title {
+        font-size: 28px;
+      }
+    }
+
+    .tg-desc {
+      margin-top: 12px;
+      max-width: 640px;
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .tg-desc strong.sky {
+      color: #7dd3fc;
+    }
+
+    .tg-desc strong.white {
+      color: #fff;
+    }
+
+    .btn-telegram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--tgram);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 16px 26px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(34, 158, 217, 0.45);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-telegram:hover {
+      background: #2fb0ea;
+      transform: scale(1.02);
+    }
+
+    /* Share WhatsApp */
+    .share-card {
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .share-card {
+        grid-template-columns: 1fr auto;
+        padding: 40px;
+      }
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--wapp);
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 16px 26px;
+      border-radius: 16px;
+      text-decoration: none;
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: scale(1.02);
+    }
+
+    /* 6. FAQ Accordion */
+    .faq-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .faq-sub {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      max-width: 768px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .faq-item.open {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--neon-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: rgba(16, 185, 129, 0.25);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 22px 22px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Sticky Bottom Bar (Mobile) */
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .sticky-bottom {
+        display: none;
+      }
+    }
+
+    .sticky-info-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .sticky-info-sub {
+      font-size: 12px;
+      color: var(--neon-light);
+      font-weight: 600;
+    }
+
+    .btn-sticky {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, var(--neon), var(--volt));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--bg-panel);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--neon-light);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glows" aria-hidden="true">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="glow-3"></div>
+  </div>
+
+  <div id="toast">✓ Link copiat în clipboard!</div>
+
+  <!-- 1. BANNER DETECTARE TIKTOK -->
+  <div id="tiktok-banner" role="alert">
+    <div class="tiktok-inner">
+      <p class="tiktok-text">
+        ⚠️ Ești în browserul TikTok! Apasă pe cele 3 puncte (•••) din dreapta sus →
+        <strong>Deschide în browser</strong> (Chrome / Safari) ca să funcționeze linkul de bonus.
+      </p>
+      <button class="btn-tiktok-copy" onclick="copyInvite(this)">Copiază linkul</button>
+      <button class="btn-tiktok-close" aria-label="Închide" onclick="document.getElementById('tiktok-banner').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <!-- 2. HEADER + HERO -->
+  <div class="container" id="top">
+    <header>
+      <a href="#top" class="logo">zenbonus<span>.</span></a>
+      <a href="https://www.zen.com/invite/?referralCode=D5164Q560X" target="_blank" rel="noopener sponsored" class="header-cta">
+        Ia bonusul →
+      </a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge-live">
+          <span class="pulse-dot"></span>
+          ⚡ GATA ÎN 5 MINUTE • BONUS INSTANT
+        </div>
+
+        <h1>Vrei <span class="text-gradient">100 LEI GRATIS</span> direct în cont?</h1>
+
+        <p class="hero-desc">
+          Primești <strong class="white">20 € (~100 RON) garantat</strong> la deschiderea contului ZEN.COM prin linkul de invitație. Fără sumă minimă la plăți, totul durează doar <strong class="green">5 minute</strong> și banii intră <strong class="green">INSTANT</strong>!
+        </p>
+
+        <div class="popriri-box">
+          ⭐ Alternativă excelentă pentru cei care au popriri pe conturile bancare din România (IBAN european LT)!
+        </div>
+
+        <div class="cta-wrap">
+          <a href="https://www.zen.com/invite/?referralCode=D5164Q560X" target="_blank" rel="noopener sponsored" class="btn-primary btn-shine">
+            Vreau cei 100 LEI (20 €) acum →
+          </a>
+          <div class="trust-row">
+            <span>🛡️ Instituție financiară autorizată în UE</span>
+            <span>✨ IBAN european LT • Fără taxe</span>
+          </div>
+        </div>
+
+        <div class="glass copy-box">
+          <div class="copy-label">🔗 Linkul tău de invitație</div>
+          <div class="copy-url">https://www.zen.com/invite/?referralCode=D5164Q560X</div>
+          <button class="btn-copy" onclick="copyInvite(this)">📋 Copiază linkul de invitație</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="animate-floaty glass notif-card">
+          <div class="notif-top">
+            <div class="notif-brand">
+              <div class="z-icon">Z</div>
+              <div>
+                <div class="notif-title">ZEN.COM</div>
+                <div class="notif-sub">Notificare • acum</div>
+              </div>
+            </div>
+            <span class="badge-instant">⚡ INSTANT</span>
+          </div>
+
+          <div class="notif-balance">
+            <div class="balance-label">Sold nou disponibil</div>
+            <div class="balance-amount">+20,00 €</div>
+            <div class="balance-sub">(~100 RON) • Bonus creditat instant</div>
+          </div>
+
+          <div class="notif-list">
+            <div class="notif-row">
+              <span>✅ Card virtual ZEN</span>
+              <span>Activat</span>
+            </div>
+            <div class="notif-row">
+              <span>✅ 3 / 3 plăți efectuate</span>
+              <span>Finalizat</span>
+            </div>
+            <div class="notif-row">
+              <span>✅ Bonus 20 €</span>
+              <span>Creditat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pills-row">
+          <div class="glass animate-floaty-slow mini-pill">💶 IBAN LT • EUR</div>
+          <div class="glass animate-floaty mini-pill">💳 Cheltuie imediat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CUM IEI CEI 100 LEI — 4 PAȘI -->
+    <section class="section" id="pasii">
+      <div class="eyebrow">Ghid rapid • 4 pași</div>
+      <h2>Cum iei cei <span class="text-gradient">100 LEI (20 €)</span> în 5 minute</h2>
+
+      <div class="steps-grid">
+        <div class="glass step-card">
+          <div class="step-num">01</div>
+          <div class="step-title">Deschizi contul prin linkul de invitație</div>
+          <p class="step-text">
+            Apasă pe butonul de mai sus, descarcă aplicația oficială ZEN.COM și creează-ți contul. Verificarea identității durează doar 2-3 minute.
+          </p>
+        </div>
+
+        <div class="glass step-card">
+          <div class="step-num">02</div>
+          <div class="step-title">Activezi cardul virtual ZEN</div>
+          <p class="step-text">
+            Imediat ce contul este aprobat, activezi gratuit un card virtual direct din aplicație (nu aștepți niciun curier).
+          </p>
+        </div>
+
+        <div class="glass step-card">
+          <div class="step-num">03</div>
+          <div class="step-title">Alimentezi contul cu câțiva cenți (Revolut sau orice bancă)</div>
+          <p class="step-text">
+            Intri în aplicația ZEN.COM, apeși pe moneda „EUR”, copiezi IBAN-ul tău ZEN și îți transferi de pe Revolut sau din orice altă bancă o sumă simbolică (poți trimite chiar și 0,40 € / 40 de cenți, transferul ajunge imediat).
+          </p>
+        </div>
+
+        <div class="glass step-card">
+          <div class="step-num">04</div>
+          <div class="step-title">Faci 3 plăți mici (fără sumă minimă!)</div>
+          <p class="step-text">
+            Efectuezi 3 tranzacții online sau la magazin cu cardul virtual ZEN.
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 TRUC RAPID:</strong> Cumpără de 3 ori câte 5 monede pe TikTok (aprox. 0,40 RON / tranzacție) cu cardul tău virtual ZEN! Cost total: ~1,20 RON și primești cei 20 € (~100 RON) INSTANT!
+      </div>
+
+      <div class="center-cta">
+        <a href="https://www.zen.com/invite/?referralCode=D5164Q560X" target="_blank" rel="noopener sponsored" class="btn-pill btn-shine">
+          Deschide contul ZEN acum →
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. TELEGRAM HELP -->
+    <section class="section">
+      <div class="telegram-card">
+        <div>
+          <div class="tg-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+          </div>
+          <h3 class="tg-title">💬 Ai nevoie de ajutor sau nu ai cei 2 lei să faci plățile?</h3>
+          <p class="tg-desc">
+            Dacă întâmpini orice problemă la înregistrare sau nu ai de unde să îți trimiți cei 0,40 € (~2 RON) pentru cele 3 plăți, scrie-mi direct pe Telegram!
+            <strong class="sky">Îți transfer eu cei 2 lei</strong> în contul ZEN ca să îți poți lua bonusul de <strong class="white">100 LEI</strong>.
+          </p>
+        </div>
+
+        <a href="https://t.me/suport_zen" target="_blank" rel="noopener" class="btn-telegram">
+          Scrie-mi pe Telegram (@suport_zen) →
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. WHATSAPP SHARE -->
+    <section class="section">
+      <div class="glass share-card">
+        <div>
+          <h3 class="tg-title" style="margin-top: 0;">Spune mai departe</h3>
+          <p class="tg-desc">
+            Trimite-le și prietenilor tăi bonusul de 100 LEI (20 €) — doar apeși butonul, mesajul cu linkul tău de invitație e deja scris și expediezi pe WhatsApp.
+          </p>
+        </div>
+
+        <a id="wa-share" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+          📲 Trimite pe WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. FAQ — ÎNTREBĂRI FRECVENTE -->
+    <section class="section" id="faq">
+      <div class="faq-header">
+        <div class="eyebrow">FAQ</div>
+        <h2>Întrebări frecvente</h2>
+        <p class="faq-sub">Tot ce trebuie să știi înainte să îți iei cei 100 LEI (20 €).</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="glass faq-item open">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Chiar durează doar 5 minute și intră banii instant?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Da, verificarea durează 2–3 minute, transferul din Revolut sau altă bancă ajunge imediat, iar după a 3-a plată procesată, ZEN creditează automat 20 € / ~100 RON în contul tău.
+          </div>
+        </div>
+
+        <div class="glass faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Ce fac dacă nu am Revolut sau bani pe card să alimentez ZEN?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Scrie-mi direct pe Telegram (<a href="https://t.me/suport_zen" target="_blank" rel="noopener" style="color: #7dd3fc; font-weight: 700;">@suport_zen</a>) imediat după ce ți-ai deschis contul și ai activat cardul virtual. Îți trimit eu cei 0,40 € (~2 RON) în contul tău ZEN ca să îți poți face cele 3 plăți și să încasezi bonusul!
+          </div>
+        </div>
+
+        <div class="glass faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Există vreo sumă minimă pentru transfer sau pentru cele 3 plăți?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Nu există nicio sumă minimă obligatorie! Poți alimenta contul cu 0,40 € (~2 RON) și poți face 3 plăți simbolice de câțiva bani (de exemplu 5 monede pe TikTok de 3 ori, ~0,40 RON fiecare).
+          </div>
+        </div>
+
+        <div class="glass faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Ce se întâmplă dacă am popriri în România?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            ZEN.COM este o instituție financiară autorizată în Uniunea Europeană (Lituania) și îți oferă un IBAN european (LT), complet separat de băncile din România. Poți primi bonusul și îți poți folosi cardul virtual ZEN fără probleme.
+          </div>
+        </div>
+
+        <div class="glass faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Pot scoate sau cheltui cei 20 € (~100 RON) imediat?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Da, imediat ce primești cei 20 € în cont, îi poți cheltui online, îi poți adăuga în Apple Pay / Google Pay pentru plăți la magazin sau îi poți transfera în orice alt cont.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      zenbonus. • Pagină informativă pentru campania de invitații ZEN.COM
+    </footer>
+  </div>
+
+  <!-- BARĂ STICKY JOS PE MOBIL -->
+  <div class="sticky-bottom">
+    <div>
+      <div class="sticky-info-title">100 LEI (20 €)</div>
+      <div class="sticky-info-sub">în 5 minute • instant</div>
+    </div>
+    <a href="https://www.zen.com/invite/?referralCode=D5164Q560X" target="_blank" rel="noopener sponsored" class="btn-sticky">
+      Ia bonusul acum →
+    </a>
+  </div>
+
+  <script>
+    const INVITE_URL = "https://www.zen.com/invite/?referralCode=D5164Q560X";
+    const SHARE_TEXT = "Salut! Ai 100 LEI (20 €) GRATIS direct în cont cu ZEN.COM — îți deschizi contul în doar 5 minute, fără sumă minimă la plăți, iar banii intră INSTANT. Îl iei de aici: " + INVITE_URL;
+
+    document.getElementById("wa-share").href = "https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT);
+
+    (function checkTikTok() {
+      const ua = navigator.userAgent || "";
+      const ref = (document.referrer || "").toLowerCase();
+      if (window.location.search.includes("tt=1") || /musical_ly|bytedance|tiktok|trill/i.test(ua) || ref.includes("tiktok")) {
+        document.getElementById("tiktok-banner").style.display = "block";
+      }
+    })();
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    async function copyInvite(btn) {
+      try {
+        await navigator.clipboard.writeText(INVITE_URL);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = INVITE_URL;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const oldText = btn.innerText;
+      btn.innerText = "✓ Copiat!";
+      showToast();
+      setTimeout(() => {
+        btn.innerText = oldText;
+      }, 2500);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+      if (!isOpen) {
+        item.classList.add("open");
+      }
+    }
+  </script>
+</body>
+</html>
